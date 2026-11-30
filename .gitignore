@@ -1,0 +1,14 @@
+# Build outputs
+dist/
+build/
+*.dmg
+*.zip
+*.tar.gz
+*.b64
+macos/stage/
+
+# macOS / IDE
+.DS_Store
+*.swp
+*.swo
+*~

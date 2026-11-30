@@ -1,0 +1,32 @@
+# راهنمای نصب و استفاده در Ubuntu / Linux
+
+## پیش‌نیازها
+```bash
+sudo apt update && sudo apt install -y curl zenity
+```
+
+## نصب سریع
+```bash
+bash ClaudeVPNGuard-Linux-Setup.sh
+```
+یا از سورس مخزن:
+```bash
+git clone https://github.com/<YOUR_USERNAME>/claude-vpn-guard.git
+cd claude-vpn-guard
+bash linux/install.sh
+```
+
+## نحوه کار
+- هنگام اجرا از منوی برنامه‌ها، `~/.local/bin/claude-vpn-guard` ابتدا آی‌پی خروجی را چک می‌کند و در صورت عدم تطابق با آی‌پی تنظیم‌شده، اجازه اجرای Claude را نمی‌دهد.
+- سرویس `systemd --user` (`claude-vpn-guard.service`) حین اجرای Claude هر ۳ ثانیه آی‌پی را چک می‌کند و در صورت قطع VPN یا تغییر سرور، برنامه را می‌بندد.
+
+## تغییر آی‌پی
+از منوی برنامه‌ها روی **Change Claude VPN IP** کلیک کنید یا در ترمینال بزنید:
+```bash
+~/.local/bin/claude-vpn-set-ip 203.0.113.10
+```
+
+## حذف کامل
+```bash
+bash linux/uninstall.sh
+```
