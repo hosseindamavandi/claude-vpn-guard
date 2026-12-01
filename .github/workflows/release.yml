@@ -39,8 +39,30 @@ jobs:
             dist/ClaudeVPNGuard-Linux.tar.gz
             dist/ClaudeVPNGuard-Linux-Setup.sh
 
+  build-pypi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit tests
+        run: PYTHONPATH=src python -m unittest discover -s tests
+      - name: Build and verify Python distributions
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+          python -m twine check dist/*.whl dist/*.tar.gz
+      - name: Upload PyPI Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pypi-dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+
   release:
-    needs: [build-macos, build-windows-linux]
+    needs: [build-macos, build-windows-linux, build-pypi]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
@@ -53,3 +75,20 @@ jobs:
         with:
           files: artifacts/*
           generate_release_notes: true
+
+  publish-pypi:
+    needs: [build-pypi]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/claude-vpn-guard
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pypi-dist
+          path: dist
+      - name: Publish to PyPI via Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1

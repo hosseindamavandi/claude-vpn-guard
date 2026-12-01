@@ -5,7 +5,14 @@ build/
 *.zip
 *.tar.gz
 *.b64
+*.whl
+*.egg-info/
 macos/stage/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
 # macOS / IDE
 .DS_Store

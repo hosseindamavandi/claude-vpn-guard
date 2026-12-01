@@ -18,6 +18,23 @@ IP checks rotate across `api.ipify.org`, `checkip.amazonaws.com`, `icanhazip.com
 
 ## Installation
 
+### Option 1: Install via `pipx` / `pip` (all platforms)
+
+```bash
+pipx install claude-vpn-guard   # or: pip install claude-vpn-guard
+claude-vpn-guard install
+```
+
+Useful CLI commands:
+
+```bash
+claude-vpn-guard status                  # show configured IP, current IP, and guard state
+claude-vpn-guard set-ip 203.0.113.10     # change the required VPN IP anytime
+claude-vpn-guard uninstall               # stop and remove the guard
+```
+
+### Option 2: Prebuilt packages
+
 Grab the package for your OS from the [Releases](../../releases) page (or build locally from source below).
 
 ### macOS (Apple Silicon & Intel)

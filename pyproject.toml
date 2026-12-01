@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-vpn-guard"
+version = "1.1.0"
+description = "Fail-closed VPN IP guard for Claude Desktop on macOS, Windows, and Linux."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+  { name = "Hossein Damavandi", email = "h.damavandi2012@yahoo.com" },
+]
+keywords = ["claude", "vpn", "security", "macos", "windows", "linux"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+
+[project.scripts]
+claude-vpn-guard = "claude_vpn_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hosseindamavandi/claude-vpn-guard"
+Repository = "https://github.com/hosseindamavandi/claude-vpn-guard"
+Issues = "https://github.com/hosseindamavandi/claude-vpn-guard/issues"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/",
+  "macos/src/main.swift",
+  "macos/Info.plist",
+  "windows/ClaudeVPNGuard-Tray.ps1",
+  "linux/install.sh",
+  "linux/uninstall.sh",
+  "README.md",
+  "LICENSE",
+  "pyproject.toml",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_vpn_guard"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"macos/src/main.swift" = "claude_vpn_guard/assets/macos/main.swift"
+"macos/Info.plist" = "claude_vpn_guard/assets/macos/Info.plist"
+"windows/ClaudeVPNGuard-Tray.ps1" = "claude_vpn_guard/assets/windows/ClaudeVPNGuard-Tray.ps1"
+"linux/install.sh" = "claude_vpn_guard/assets/linux/install.sh"
+"linux/uninstall.sh" = "claude_vpn_guard/assets/linux/uninstall.sh"
