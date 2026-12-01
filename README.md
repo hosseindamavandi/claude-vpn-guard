@@ -1,70 +1,79 @@
-# 🛡️ Claude VPN Guard
+# Claude VPN Guard
 
-**Claude VPN Guard** یک ابزار سبک، متن‌باز و Fail-Closed برای **macOS**، **Windows** و **Linux (Ubuntu)** است که تضمین می‌کند **Claude Desktop** **اصلاً و ابداً باز نشود** مگر اینکه VPN شما با **آی‌پی ثابت مشخص‌شده** متصل باشد — و اگر حین کار VPN قطع شود یا آی‌پی تغییر کند، کلاد را بلافاصله می‌بندد.
+If you rely on a dedicated or static-IP VPN for Claude Desktop, one accidental click while disconnected—or a silent tunnel drop in the middle of a session—is enough to send traffic from the wrong IP.
 
-> 🔐 **بدون تغییر فایل اصلی Claude Desktop:** امضای دیجیتال برنامه، لاگین Keychain، افزونه مرورگر و آپدیت‌های خودکار کلاد کاملاً دست‌نخورده باقی می‌مانند.
+**Claude VPN Guard** is a lightweight fail-closed watchdog for **macOS**, **Windows**, and **Linux** that keeps Claude Desktop locked until your outbound public IP matches the exact IPv4 address you configured. If the VPN disconnects or switches to a different IP while Claude is running, it kills the app immediately.
 
----
+## How it stays safe without breaking Claude
 
-## ✨ امکانات
-- **قفل سطح سیستم‌عامل (Fail-Closed):**
-  - **macOS:** قفل با `chmod 000` + رصد لحظه‌ای شبکه (`NWPathMonitor`, `SCDynamicStore`) و رویداد اجرا (`NSWorkspace`) + آیکون منوبار.
-  - **Windows:** قفل فایل اجرایی `claude.exe` با NTFS ACL (`icacls /deny`) + آیکون System Tray کنار ساعت + اجرای خودکار در Task Scheduler.
-  - **Linux (Ubuntu):** Wrapper قبل از اجرا روی `.desktop` + سرویس پس‌زمینه `systemd --user` برای بستن فوری در صورت قطع VPN.
-- **بستن فوری حین کار:** بررسی مداوم هر ۳ ثانیه با چند سرویس بررسی IP به‌صورت چرخشی و بدون کش (`api.ipify.org`, `checkip.amazonaws.com`, `icanhazip.com`, `ifconfig.me/ip`).
-- **تغییر آسان آی‌پی در هر زمان:** از منوی آیکون سپر در macOS / Windows یا دستور `claude-vpn-set-ip` در لینوکس می‌توانید آی‌پی سرور خود را تغییر دهید.
-- **حالت `Strict Mode` (macOS و Windows):** در این حالت، کلاد حتی هنگام وصل بودن VPN هم همیشه قفل می‌ماند و فقط از طریق دکمه `Open Claude Desktop` در منوی سپر باز می‌شود (مناسب هنگام جابه‌جایی سرور داخل Shadowrocket / v2ray).
+Instead of patching or re-signing the Claude Desktop binary (which breaks code signatures, Keychain sessions, browser extension bridges, and auto-updates), Claude VPN Guard leaves the application untouched and locks execution at the OS level:
 
----
+- **macOS:** Locks `/Applications/Claude.app/Contents/MacOS/Claude` with `chmod 000` whenever your IP doesn't match, monitors network/proxy changes in real time via `NWPathMonitor` and `SCDynamicStore`, intercepts launch events via `NSWorkspace`, and exposes a menu bar status icon.
+- **Windows:** Denies execute permission on `claude.exe` via NTFS ACLs (`icacls`), runs silently in the System Tray via Task Scheduler, and polls while active or unlocked.
+- **Linux (Ubuntu / systemd):** Wraps the desktop launcher (`~/.local/bin/claude-vpn-guard`) to verify your IP before spawning Claude, paired with a `systemd --user` watchdog service that terminates running instances if the tunnel drops.
 
-## 📥 نصب سریع
-
-فایل متناسب با سیستم‌عامل خود را از صفحه **[Releases](../../releases)** دانلود کنید (یا مستقیماً از اسکریپت‌های مخزن بسازید):
-
-### 🍎 macOS (Apple Silicon & Intel)
-1. فایل `ClaudeVPNGuard-Installer.dmg` را دانلود و باز کنید (یا `ClaudeVPNGuard-Setup.sh` را اجرا کنید: `bash ClaudeVPNGuard-Setup.sh`).
-2. روی `Install Claude VPN Guard.command` **راست‌کلیک → Open** بزنید و آی‌پی ثابت VPN خودتان را وارد کنید.
-3. در پایان نصب، پنجره **System Settings → Privacy & Security → App Management** باز می‌شود؛ `ClaudeVPNGuard.app` را اضافه و فعال کنید تا قفل `chmod 000` در سطح سیستم‌عامل عمل کند.
-
-📘 [راهنمای کامل macOS](docs/macos.md)
+IP checks rotate across `api.ipify.org`, `checkip.amazonaws.com`, `icanhazip.com`, and `ifconfig.me/ip` with caching disabled (`ephemeral` / `no-cache`). Any mismatch, timeout, or network error fails closed.
 
 ---
 
-### 🪟 Windows 10 / 11
-1. فایل `ClaudeVPNGuard-Windows.zip` را دانلود و Extract کنید.
-2. روی `Install-Claude-VPN-Guard.bat` دابل‌کلیک کنید و آی‌پی ثابت VPN خودتان را وارد کنید.
-3. آیکون سپر در کنار ساعت ویندوز (**System Tray**) فعال می‌شود و با هر بار ورود به ویندوز خودکار اجرا می‌گردد.
+## Installation
 
-📘 [راهنمای کامل Windows](docs/windows.md)
+Grab the package for your OS from the [Releases](../../releases) page (or build locally from source below).
 
----
+### macOS (Apple Silicon & Intel)
 
-### 🐧 Ubuntu / Linux (systemd)
+1. Download and open **`ClaudeVPNGuard-Installer.dmg`** (or run `bash ClaudeVPNGuard-Setup.sh`).
+2. Right-click **`Install Claude VPN Guard.command`** and choose **Open** (if Gatekeeper blocks it because the binary isn't notarized, allow it under *System Settings → Privacy & Security → Open Anyway*, or run `bash "/Volumes/Claude VPN Guard/Install Claude VPN Guard.command"` in Terminal).
+3. Enter your VPN's static IPv4 address when prompted.
+4. At the end of setup, System Settings opens to **Privacy & Security → App Management**—add and enable `ClaudeVPNGuard.app` there. macOS requires this permission so the guard can toggle `chmod 000` on `/Applications/Claude.app`.
+
+Full macOS notes & uninstall steps: [docs/macos.md](docs/macos.md)
+
+### Windows 10 / 11
+
+1. Download and extract **`ClaudeVPNGuard-Windows.zip`**.
+2. Double-click **`Install-Claude-VPN-Guard.bat`** and enter your VPN IPv4 address.
+3. A shield icon appears in your System Tray (green when your IP matches, red when locked) and starts automatically at logon via Task Scheduler.
+
+Full Windows notes & uninstall steps: [docs/windows.md](docs/windows.md)
+
+### Ubuntu / Linux
+
 ```bash
+sudo apt update && sudo apt install -y curl zenity
 bash ClaudeVPNGuard-Linux-Setup.sh
 ```
-1. آی‌پی ثابت VPN خود را وارد کنید.
-2. از این پس هنگام باز کردن Claude از منوی برنامه‌ها، ابتدا آی‌پی بررسی می‌شود و سرویس `systemd --user` نیز حین اجرا مراقب اتصال VPN خواهد بود.
 
-📘 [راهنمای کامل Ubuntu / Linux](docs/ubuntu.md)
+Enter your VPN IPv4 address when prompted. Launching Claude from your app menu will now verify your IP first, and `claude-vpn-guard.service` (`systemd --user`) will keep watching while Claude is open.
+
+Full Linux notes & uninstall steps: [docs/ubuntu.md](docs/ubuntu.md)
 
 ---
 
-## 🛠️ بیلد از سورس (برای توسعه‌دهندگان)
+## Features
+
+- **Change target IP anytime:** Use **Change Target IP...** from the macOS menu bar or Windows tray menu, or run `claude-vpn-set-ip` (also added to the Ubuntu app menu).
+- **Strict Mode (macOS & Windows):** Keeps Claude locked even while your VPN is connected, unlocking it only when you click **Open Claude Desktop** from the tray/menu bar. Useful if you frequently switch servers inside your VPN client without dropping the tunnel interface.
+- **Local audit log:** All locks, unlocks, IP mismatches, and terminated processes are logged locally (`guard.log`).
+
+---
+
+## Building from source
 
 ```bash
-# macOS (ساخت Universal Binary + DMG + Setup.sh)
+# macOS (builds Universal arm64/x86_64 binary, .dmg, and setup script)
 bash macos/build.sh
 
-# بسته‌بندی Windows ZIP و Linux tar.gz
+# Windows ZIP and Linux bundles
 bash scripts/package-win-linux.sh
 ```
 
 ---
 
-## ⚠️ سلب مسئولیت و امنیت
-- این ابزار هیچ اطلاعاتی ذخیره یا ارسال نمی‌کند و صرفاً آی‌پی عمومی خروجی سیستم شما را با سرویس‌های استاندارد (`api.ipify.org` و مشابه) چک می‌کند.
-- کد منبع هر سه پلتفرم به‌صورت کامل و خوانا در همین مخزن قرار دارد تا بتوانید پیش از اجرا بررسی کنید.
+## Privacy
 
-## 📄 لایسنس
-منتشر شده تحت لایسنس [MIT](LICENSE).
+Nothing is phoned home or collected. The only outbound requests are plain-text IP lookups to standard public echo endpoints (`api.ipify.org`, `checkip.amazonaws.com`, `icanhazip.com`, `ifconfig.me/ip`), and every platform implementation is included in full in this repo so you can audit it before running.
+
+## License
+
+[MIT](LICENSE)
