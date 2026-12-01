@@ -1,6 +1,13 @@
 # راهنمای نصب و استفاده در macOS
 
-## نصب با فایل آماده (پیشنهادی)
+## نصب با Homebrew
+```bash
+brew tap hosseindamavandi/tap
+brew install claude-vpn-guard
+claude-vpn-guard install
+```
+
+## نصب با فایل آماده (DMG / اسکریپت)
 1. فایل `ClaudeVPNGuard-Installer.dmg` را از صفحه **Releases** دانلود و باز کنید (یا فایل `ClaudeVPNGuard-Setup.sh` را در ترمینال اجرا کنید).
 2. روی `Install Claude VPN Guard.command` **راست‌کلیک → Open** بزنید.
    - اگر macOS به‌خاطر امضا نشدن فایل هشدار داد، از **System Settings → Privacy & Security** گزینه **Open Anyway** را بزنید، یا در ترمینال دستور زیر را اجرا کنید:
@@ -12,7 +19,7 @@
 
 ## بیلد مستقیم از سورس مخزن
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/claude-vpn-guard.git
+git clone https://github.com/hosseindamavandi/claude-vpn-guard.git
 cd claude-vpn-guard
 bash macos/build.sh
 bash dist/ClaudeVPNGuard-Setup.sh

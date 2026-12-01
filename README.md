@@ -33,7 +33,15 @@ claude-vpn-guard set-ip 203.0.113.10     # change the required VPN IP anytime
 claude-vpn-guard uninstall               # stop and remove the guard
 ```
 
-### Option 2: Prebuilt packages
+### Option 2: Install via Homebrew (macOS)
+
+```bash
+brew tap hosseindamavandi/tap
+brew install claude-vpn-guard
+claude-vpn-guard install
+```
+
+### Option 3: Prebuilt packages
 
 Grab the package for your OS from the [Releases](../../releases) page (or build locally from source below).
 
