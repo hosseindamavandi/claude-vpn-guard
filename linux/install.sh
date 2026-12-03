@@ -101,6 +101,61 @@ TARGET_IP="$TARGET_IP"
 CLAUDE_BIN="$CLAUDE_BIN"
 EOF
 
+cat <<'EOF' > "$DATA_DIR/check-ip.sh"
+ENDPOINTS=(
+  "https://api.ipify.org"
+  "https://checkip.amazonaws.com"
+  "https://icanhazip.com"
+  "https://ifconfig.me/ip"
+)
+
+gnome_proxy_url() {
+  local mode host port kind scheme
+  command -v gsettings >/dev/null 2>&1 || return 1
+  mode="$(gsettings get org.gnome.system.proxy mode 2>/dev/null)" || return 1
+  [[ "$mode" == "'manual'" ]] || return 1
+
+  for kind in socks https; do
+    host="$(gsettings get "org.gnome.system.proxy.$kind" host 2>/dev/null)" || continue
+    host="$(printf '%s' "$host" | sed "s/^'//; s/'$//")"
+    port="$(gsettings get "org.gnome.system.proxy.$kind" port 2>/dev/null)" || continue
+    [[ -n "$host" && "$port" =~ ^[1-9][0-9]{0,4}$ ]] || continue
+    if [[ "$host" == *:* && "$host" != \[*\] ]]; then
+      host="[$host]"
+    fi
+    scheme=http
+    if [[ "$kind" == socks ]]; then
+      scheme=socks5h
+    fi
+    printf '%s://%s:%s\n' "$scheme" "$host" "$port"
+    return 0
+  done
+  return 1
+}
+
+check_ip() {
+  local start="$1" offset url ip proxy
+  local curl_args=(-fsS --max-time 3 -H 'Cache-Control: no-cache')
+  if proxy="$(gnome_proxy_url)"; then
+    # Keep every endpoint on the configured proxy, even if NO_PROXY is set.
+    curl_args+=(--proxy "$proxy" --noproxy "")
+  fi
+
+  for offset in "${!ENDPOINTS[@]}"; do
+    url="${ENDPOINTS[$(( (start + offset) % ${#ENDPOINTS[@]} ))]}"
+    if ip="$(curl "${curl_args[@]}" "$url" 2>/dev/null)"; then
+      ip="${ip//[[:space:]]/}"
+      if [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then
+        printf '%s\n' "$ip"
+        return 0
+      fi
+    fi
+  done
+  printf '%s\n' unavailable
+  return 1
+}
+EOF
+
 cat <<'EOF' > "$BIN_DIR/claude-vpn-guard"
 #!/usr/bin/env bash
 set -euo pipefail
@@ -115,12 +170,7 @@ if [ -f "$CONFIG_FILE" ]; then
   source "$CONFIG_FILE"
 fi
 
-ENDPOINTS=(
-  "https://api.ipify.org"
-  "https://checkip.amazonaws.com"
-  "https://icanhazip.com"
-  "https://ifconfig.me/ip"
-)
+source "$HOME/.local/share/ClaudeVPNGuard/check-ip.sh"
 
 log_msg() {
   mkdir -p "$(dirname "$LOG_FILE")"
@@ -139,19 +189,6 @@ show_error() {
   fi
 }
 
-check_ip() {
-  local ip=""
-  for url in "${ENDPOINTS[@]}"; do
-    ip="$(curl -fsS --max-time 3 -H 'Cache-Control: no-cache' "$url" 2>/dev/null | tr -d '[:space:]' || true)"
-    if [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then
-      echo "$ip"
-      return 0
-    fi
-  done
-  echo "unavailable"
-  return 1
-}
-
 if [ -z "$TARGET_IP" ]; then
   show_error "Claude VPN Guard" "آی‌پی مجاز VPN تنظیم نشده است. دستور claude-vpn-set-ip را اجرا کنید."
   exit 1
@@ -162,7 +199,7 @@ if [ ! -x "$CLAUDE_BIN" ]; then
   exit 1
 fi
 
-CURRENT_IP="$(check_ip || true)"
+CURRENT_IP="$(check_ip 0 || true)"
 
 if [ "$CURRENT_IP" != "$TARGET_IP" ]; then
   log_msg "BLOCKED launch (current IP: $CURRENT_IP, required: $TARGET_IP)"
@@ -178,12 +215,7 @@ cat <<'EOF' > "$BIN_DIR/claude-vpn-watchdog"
 #!/usr/bin/env bash
 CONFIG_FILE="$HOME/.config/claude-vpn-guard/config.env"
 LOG_FILE="$HOME/.local/share/ClaudeVPNGuard/guard.log"
-ENDPOINTS=(
-  "https://api.ipify.org"
-  "https://checkip.amazonaws.com"
-  "https://icanhazip.com"
-  "https://ifconfig.me/ip"
-)
+source "$HOME/.local/share/ClaudeVPNGuard/check-ip.sh" || exit 1
 IDX=0
 
 load_cfg() {
@@ -221,24 +253,11 @@ while true; do
       sleep 3
       continue
     fi
-    OK=0
-    MISMATCH=""
-    for offset in 0 1 2 3; do
-      url="${ENDPOINTS[$(( (IDX + offset) % 4 ))]}"
-      ip="$(curl -fsS --max-time 3 -H 'Cache-Control: no-cache' "$url" 2>/dev/null | tr -d '[:space:]' || true)"
-      if [[ "$ip" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]]; then
-        if [ "$ip" = "$TARGET_IP" ]; then
-          OK=1
-        else
-          MISMATCH="$ip"
-        fi
-        break
-      fi
-    done
-    IDX=$(( (IDX + 1) % 4 ))
+    CURRENT_IP="$(check_ip "$IDX" || true)"
+    IDX=$(( (IDX + 1) % ${#ENDPOINTS[@]} ))
 
-    if [ "$OK" -ne 1 ]; then
-      kill_claude "${MISMATCH:-unavailable}"
+    if [ "$CURRENT_IP" != "$TARGET_IP" ]; then
+      kill_claude "$CURRENT_IP"
     fi
   fi
   sleep 3
@@ -345,7 +364,8 @@ EOF
 
 if command -v systemctl >/dev/null 2>&1; then
   systemctl --user daemon-reload || true
-  systemctl --user enable --now claude-vpn-guard.service || true
+  systemctl --user enable claude-vpn-guard.service || true
+  systemctl --user restart claude-vpn-guard.service || true
 fi
 
 echo ""
