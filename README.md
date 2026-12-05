@@ -1,6 +1,6 @@
-🌐 **🇬🇧 English** | [🇮🇷 فارسی](README.fa.md) | [🇷🇺 Русский](README.ru.md) | [🇨🇳 简体中文](README.zh-CN.md)
+🌐 **🇬🇧 English** | [🇮🇷 فارسی](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/README.fa.md) | [🇷🇺 Русский](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/README.ru.md) | [🇨🇳 简体中文](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/README.zh-CN.md)
 
-# <img src="assets/claude-vpn-guard.svg" width="36" height="36" alt=""> Claude VPN Guard
+# <img src="https://raw.githubusercontent.com/hosseindamavandi/claude-vpn-guard/main/assets/claude-vpn-guard.svg" width="36" height="36" alt=""> Claude VPN Guard
 
 If you rely on a dedicated or static-IP VPN for Claude Desktop, one accidental click while disconnected—or a silent tunnel drop in the middle of a session—is enough to send traffic from the wrong IP.
 
@@ -54,7 +54,7 @@ Grab the package for your OS from the [Releases](https://github.com/hosseindamav
 3. Enter your VPN's static IPv4 address when prompted.
 4. At the end of setup, System Settings opens to **Privacy & Security → App Management**—add and enable `ClaudeVPNGuard.app` there. macOS requires this permission so the guard can toggle `chmod 000` on `/Applications/Claude.app`.
 
-Full macOS notes & uninstall steps: [docs/macos.en.md](docs/macos.en.md)
+Full macOS notes & uninstall steps: [docs/macos.en.md](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/macos.en.md)
 
 #### 🪟 Windows 10 / 11
 
@@ -62,7 +62,7 @@ Full macOS notes & uninstall steps: [docs/macos.en.md](docs/macos.en.md)
 2. Double-click **`Install-Claude-VPN-Guard.bat`** and enter your VPN IPv4 address.
 3. A shield icon appears in your System Tray (green when your IP matches, red when locked) and starts automatically at logon via Task Scheduler.
 
-Full Windows notes & uninstall steps: [docs/windows.en.md](docs/windows.en.md)
+Full Windows notes & uninstall steps: [docs/windows.en.md](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/windows.en.md)
 
 #### 🐧 Ubuntu / Linux
 
@@ -73,7 +73,7 @@ bash ClaudeVPNGuard-Linux-Setup.sh
 
 Enter your VPN IPv4 address when prompted. Launching Claude from your app menu will now verify your IP first, and `claude-vpn-guard.service` (`systemd --user`) will keep watching while Claude is open.
 
-Full Linux notes & uninstall steps: [docs/ubuntu.en.md](docs/ubuntu.en.md)
+Full Linux notes & uninstall steps: [docs/ubuntu.en.md](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/ubuntu.en.md)
 
 ---
 
