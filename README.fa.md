@@ -1,4 +1,4 @@
-🌐 [English](README.md) | **فارسی** | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
+🌐 [🇬🇧 English](README.md) | **🇮🇷 فارسی** | [🇷🇺 Русский](README.ru.md) | [🇨🇳 简体中文](README.zh-CN.md)
 
 <div dir="rtl">
 

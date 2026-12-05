@@ -1,4 +1,4 @@
-🌐 [English](README.md) | [فارسی](README.fa.md) | [Русский](README.ru.md) | **简体中文**
+🌐 [🇬🇧 English](README.md) | [🇮🇷 فارسی](README.fa.md) | [🇷🇺 Русский](README.ru.md) | **🇨🇳 简体中文**
 
 # Claude VPN Guard
 
