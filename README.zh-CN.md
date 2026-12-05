@@ -1,6 +1,6 @@
 🌐 [🇬🇧 English](README.md) | [🇮🇷 فارسی](README.fa.md) | [🇷🇺 Русский](README.ru.md) | **🇨🇳 简体中文**
 
-# Claude VPN Guard
+# <img src="assets/claude-vpn-guard.svg" width="36" height="36" alt=""> Claude VPN Guard
 
 如果你依靠专用 VPN 或固定 IP 的 VPN 使用 Claude Desktop，在 VPN 断开时误启动应用，或在使用中遇到隧道意外断开，都可能使流量从其他 IP 地址发出。
 
@@ -54,7 +54,7 @@ claude-vpn-guard install
 3. 按提示输入 VPN 的固定 IPv4 地址。
 4. 安装结束后，系统设置会打开**隐私与安全性 → 应用管理**。添加并启用 `ClaudeVPNGuard.app`，授予它使用 `chmod 000` 调整 `/Applications/Claude.app` 权限所需的访问权限。
 
-[macOS 详细说明和卸载步骤](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/macos.md)
+[macOS 详细说明和卸载步骤](docs/macos.zh-CN.md)
 
 #### Windows 10 / 11
 
@@ -62,7 +62,7 @@ claude-vpn-guard install
 2. 双击 **`Install-Claude-VPN-Guard.bat`**，输入 VPN 的 IPv4 地址。
 3. 系统托盘会显示盾牌图标。绿色表示 IP 匹配，红色表示已锁定。任务计划程序会在登录时自动启动工具。
 
-[Windows 详细说明和卸载步骤](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/windows.md)
+[Windows 详细说明和卸载步骤](docs/windows.zh-CN.md)
 
 #### Ubuntu / Linux
 
@@ -73,7 +73,7 @@ bash ClaudeVPNGuard-Linux-Setup.sh
 
 按提示输入 VPN 的 IPv4 地址。此后，从应用菜单启动 Claude 时，启动器会先检查 IP。Claude 运行期间，`claude-vpn-guard.service`（`systemd --user`）会继续监控。
 
-[Linux 详细说明和卸载步骤](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/ubuntu.md)
+[Linux 详细说明和卸载步骤](docs/ubuntu.zh-CN.md)
 
 ---
 

@@ -2,7 +2,7 @@
 
 <div dir="rtl">
 
-# Claude VPN Guard
+# <img src="assets/claude-vpn-guard.svg" width="36" height="36" alt=""> Claude VPN Guard
 
 اگر برای استفاده از Claude Desktop به یک VPN اختصاصی یا با IP ثابت متکی هستید، یک کلیک تصادفی در زمان قطع بودن VPN — یا قطع شدن بی‌سروصدای tunnel در میانهٔ نشست — کافی است تا ترافیک از IP اشتباه ارسال شود.
 
@@ -68,7 +68,7 @@ claude-vpn-guard install
 3. هنگام درخواست، آدرس IPv4 ثابت VPN خود را وارد کنید.
 4. در پایان نصب، پنجرهٔ System Settings در بخش **Privacy & Security → App Management** باز می‌شود — برنامهٔ `ClaudeVPNGuard.app` را آنجا اضافه و فعال کنید. macOS این مجوز را نیاز دارد تا guard بتواند `chmod 000` را روی `/Applications/Claude.app` اعمال کند.
 
-راهنمای کامل macOS و مراحل حذف: [docs/macos.md](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/macos.md)
+راهنمای کامل macOS و مراحل حذف: [docs/macos.md](docs/macos.md)
 
 #### Windows 10 / 11
 
@@ -76,7 +76,7 @@ claude-vpn-guard install
 2. روی **`Install-Claude-VPN-Guard.bat`** دابل‌کلیک کرده و آدرس IPv4 مربوط به VPN خود را وارد کنید.
 3. یک آیکون سپر در System Tray ظاهر می‌شود (هنگام تطابق IP سبز و در حالت قفل قرمز است) و به‌صورت خودکار هنگام logon از طریق Task Scheduler اجرا می‌شود.
 
-راهنمای کامل Windows و مراحل حذف: [docs/windows.md](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/windows.md)
+راهنمای کامل Windows و مراحل حذف: [docs/windows.md](docs/windows.md)
 
 #### Ubuntu / Linux
 
@@ -91,7 +91,7 @@ bash ClaudeVPNGuard-Linux-Setup.sh
 
 هنگام درخواست، آدرس IPv4 مربوط به VPN خود را وارد کنید. از این پس، اجرای Claude از منوی برنامه‌ها ابتدا IP شما را بررسی می‌کند و سرویس `claude-vpn-guard.service` (`systemd --user`) در زمان باز بودن Claude به پایش ادامه می‌دهد.
 
-راهنمای کامل Linux و مراحل حذف: [docs/ubuntu.md](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/ubuntu.md)
+راهنمای کامل Linux و مراحل حذف: [docs/ubuntu.md](docs/ubuntu.md)
 
 ---
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Claude-inspired spark behind a shield</title>
+  <rect x="3" y="3" width="44" height="44" rx="12" fill="#c96442"/>
+  <path d="M25 25 24 11m1 14 8-12m-8 12 13-6m-13 6 14 2m-14-2 10 10m-10-10 3 14m-3-14-5 13m5-13-11 8m11-8-14 1m14-1-12-7m12 7-7-12"
+        fill="none" stroke="#fff9ee" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M43 25c5 4 11 6 17 7v9c0 10-7 16-17 20-10-4-17-10-17-20v-9c6-1 12-3 17-7Z"
+        fill="#173448" stroke="#f8fafc" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="m35 43 6 6 10-11" fill="none" stroke="#8ee3c3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

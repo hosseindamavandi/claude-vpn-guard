@@ -1,3 +1,5 @@
+🌐 [🇬🇧 English](ubuntu.en.md) | **🇮🇷 فارسی** | [🇷🇺 Русский](ubuntu.ru.md) | [🇨🇳 简体中文](ubuntu.zh-CN.md)
+
 # راهنمای نصب و استفاده در Ubuntu / Linux
 
 ## پیش‌نیازها
@@ -11,7 +13,7 @@ bash ClaudeVPNGuard-Linux-Setup.sh
 ```
 یا از سورس مخزن:
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/claude-vpn-guard.git
+git clone https://github.com/hosseindamavandi/claude-vpn-guard.git
 cd claude-vpn-guard
 bash linux/install.sh
 ```

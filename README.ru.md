@@ -1,6 +1,6 @@
 🌐 [🇬🇧 English](README.md) | [🇮🇷 فارسی](README.fa.md) | **🇷🇺 Русский** | [🇨🇳 简体中文](README.zh-CN.md)
 
-# Claude VPN Guard
+# <img src="assets/claude-vpn-guard.svg" width="36" height="36" alt=""> Claude VPN Guard
 
 Если Claude Desktop должен работать через VPN с выделенным или статическим IP, случайный запуск без VPN или обрыв туннеля во время сеанса может привести к отправке трафика с другого IP-адреса.
 
@@ -54,7 +54,7 @@ claude-vpn-guard install
 3. Введите статический IPv4-адрес VPN.
 4. После установки в системных настройках откроется раздел **«Конфиденциальность и безопасность» → «Управление приложениями»**. Добавьте `ClaudeVPNGuard.app` и включите разрешение, чтобы утилита могла менять права доступа к `/Applications/Claude.app` с помощью `chmod 000`.
 
-[Инструкция для macOS и удаление](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/macos.md)
+[Инструкция для macOS и удаление](docs/macos.ru.md)
 
 #### Windows 10 / 11
 
@@ -62,7 +62,7 @@ claude-vpn-guard install
 2. Запустите **`Install-Claude-VPN-Guard.bat`** и введите IPv4-адрес VPN.
 3. В области уведомлений появится значок щита. Зелёный цвет означает совпадение IP, красный означает блокировку. Планировщик задач запускает утилиту при входе в систему.
 
-[Инструкция для Windows и удаление](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/windows.md)
+[Инструкция для Windows и удаление](docs/windows.ru.md)
 
 #### Ubuntu / Linux
 
@@ -73,7 +73,7 @@ bash ClaudeVPNGuard-Linux-Setup.sh
 
 Введите IPv4-адрес VPN. При запуске Claude из меню приложений утилита проверит IP, а служба `claude-vpn-guard.service` (`systemd --user`) продолжит проверки, пока приложение открыто.
 
-[Инструкция для Linux и удаление](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/docs/ubuntu.md)
+[Инструкция для Linux и удаление](docs/ubuntu.ru.md)
 
 ---
 

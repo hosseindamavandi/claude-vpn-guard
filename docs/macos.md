@@ -1,3 +1,5 @@
+🌐 [🇬🇧 English](macos.en.md) | **🇮🇷 فارسی** | [🇷🇺 Русский](macos.ru.md) | [🇨🇳 简体中文](macos.zh-CN.md)
+
 # راهنمای نصب و استفاده در macOS
 
 ## نصب با Homebrew
