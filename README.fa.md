@@ -1,4 +1,4 @@
-🌐 [English](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/README.md) | **فارسی**
+🌐 [English](README.md) | **فارسی** | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
 
 <div dir="rtl">
 

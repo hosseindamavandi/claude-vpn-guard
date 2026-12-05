@@ -1,4 +1,4 @@
-🌐 **English** | [فارسی](https://github.com/hosseindamavandi/claude-vpn-guard/blob/main/README.fa.md)
+🌐 **English** | [فارسی](README.fa.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
 
 # Claude VPN Guard
 
