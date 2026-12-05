@@ -1,6 +1,6 @@
 🌐 [🇬🇧 English](macos.en.md) | [🇮🇷 فارسی](macos.md) | [🇷🇺 Русский](macos.ru.md) | **🇨🇳 简体中文**
 
-# macOS 安装和使用指南
+# 🍎 macOS 安装和使用指南
 
 ## 使用 Homebrew 安装
 

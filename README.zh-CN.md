@@ -47,7 +47,7 @@ claude-vpn-guard install
 
 从[发布页面](https://github.com/hosseindamavandi/claude-vpn-guard/releases)下载适合你操作系统的安装包，也可以按下文说明从源码构建。
 
-#### macOS（Apple 芯片和 Intel）
+#### 🍎 macOS（Apple 芯片和 Intel）
 
 1. 下载并打开 **`ClaudeVPNGuard-Installer.dmg`**，或运行 `bash ClaudeVPNGuard-Setup.sh`。
 2. 右键单击 **`Install Claude VPN Guard.command`**，选择**打开**。如果 Gatekeeper 阻止运行，可在**系统设置 → 隐私与安全性**中选择**仍要打开**，或在终端运行 `bash "/Volumes/Claude VPN Guard/Install Claude VPN Guard.command"`。
@@ -56,7 +56,7 @@ claude-vpn-guard install
 
 [macOS 详细说明和卸载步骤](docs/macos.zh-CN.md)
 
-#### Windows 10 / 11
+#### 🪟 Windows 10 / 11
 
 1. 下载并解压 **`ClaudeVPNGuard-Windows.zip`**。
 2. 双击 **`Install-Claude-VPN-Guard.bat`**，输入 VPN 的 IPv4 地址。
@@ -64,7 +64,7 @@ claude-vpn-guard install
 
 [Windows 详细说明和卸载步骤](docs/windows.zh-CN.md)
 
-#### Ubuntu / Linux
+#### 🐧 Ubuntu / Linux
 
 ```bash
 sudo apt update && sudo apt install -y curl zenity

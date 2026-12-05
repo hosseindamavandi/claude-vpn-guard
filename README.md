@@ -47,7 +47,7 @@ claude-vpn-guard install
 
 Grab the package for your OS from the [Releases](https://github.com/hosseindamavandi/claude-vpn-guard/releases) page (or build locally from source below).
 
-#### macOS (Apple Silicon & Intel)
+#### 🍎 macOS (Apple Silicon & Intel)
 
 1. Download and open **`ClaudeVPNGuard-Installer.dmg`** (or run `bash ClaudeVPNGuard-Setup.sh`).
 2. Right-click **`Install Claude VPN Guard.command`** and choose **Open** (if Gatekeeper blocks it because the binary isn't notarized, allow it under *System Settings → Privacy & Security → Open Anyway*, or run `bash "/Volumes/Claude VPN Guard/Install Claude VPN Guard.command"` in Terminal).
@@ -56,7 +56,7 @@ Grab the package for your OS from the [Releases](https://github.com/hosseindamav
 
 Full macOS notes & uninstall steps: [docs/macos.en.md](docs/macos.en.md)
 
-#### Windows 10 / 11
+#### 🪟 Windows 10 / 11
 
 1. Download and extract **`ClaudeVPNGuard-Windows.zip`**.
 2. Double-click **`Install-Claude-VPN-Guard.bat`** and enter your VPN IPv4 address.
@@ -64,7 +64,7 @@ Full macOS notes & uninstall steps: [docs/macos.en.md](docs/macos.en.md)
 
 Full Windows notes & uninstall steps: [docs/windows.en.md](docs/windows.en.md)
 
-#### Ubuntu / Linux
+#### 🐧 Ubuntu / Linux
 
 ```bash
 sudo apt update && sudo apt install -y curl zenity

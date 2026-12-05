@@ -1,6 +1,6 @@
 🌐 [🇬🇧 English](ubuntu.en.md) | **🇮🇷 فارسی** | [🇷🇺 Русский](ubuntu.ru.md) | [🇨🇳 简体中文](ubuntu.zh-CN.md)
 
-# راهنمای نصب و استفاده در Ubuntu / Linux
+# 🐧 راهنمای نصب و استفاده در Ubuntu / Linux
 
 ## پیش‌نیازها
 ```bash

@@ -1,6 +1,6 @@
 🌐 [🇬🇧 English](ubuntu.en.md) | [🇮🇷 فارسی](ubuntu.md) | [🇷🇺 Русский](ubuntu.ru.md) | **🇨🇳 简体中文**
 
-# Ubuntu / Linux 安装和使用指南
+# 🐧 Ubuntu / Linux 安装和使用指南
 
 ## 前置依赖
 

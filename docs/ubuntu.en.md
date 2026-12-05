@@ -1,6 +1,6 @@
 🌐 **🇬🇧 English** | [🇮🇷 فارسی](ubuntu.md) | [🇷🇺 Русский](ubuntu.ru.md) | [🇨🇳 简体中文](ubuntu.zh-CN.md)
 
-# Ubuntu / Linux installation and usage
+# 🐧 Ubuntu / Linux installation and usage
 
 ## Prerequisites
 

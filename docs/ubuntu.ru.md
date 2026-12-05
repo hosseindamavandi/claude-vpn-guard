@@ -1,6 +1,6 @@
 🌐 [🇬🇧 English](ubuntu.en.md) | [🇮🇷 فارسی](ubuntu.md) | **🇷🇺 Русский** | [🇨🇳 简体中文](ubuntu.zh-CN.md)
 
-# Установка и использование в Ubuntu / Linux
+# 🐧 Установка и использование в Ubuntu / Linux
 
 ## Необходимые пакеты
 

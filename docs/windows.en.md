@@ -1,6 +1,6 @@
 🌐 **🇬🇧 English** | [🇮🇷 فارسی](windows.md) | [🇷🇺 Русский](windows.ru.md) | [🇨🇳 简体中文](windows.zh-CN.md)
 
-# Windows installation and usage
+# 🪟 Windows installation and usage
 
 ## Install from a release
 

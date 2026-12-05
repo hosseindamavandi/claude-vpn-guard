@@ -1,6 +1,6 @@
 🌐 [🇬🇧 English](windows.en.md) | [🇮🇷 فارسی](windows.md) | [🇷🇺 Русский](windows.ru.md) | **🇨🇳 简体中文**
 
-# Windows 安装和使用指南
+# 🪟 Windows 安装和使用指南
 
 ## 使用预构建安装包
 

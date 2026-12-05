@@ -1,6 +1,6 @@
 🌐 [🇬🇧 English](windows.en.md) | **🇮🇷 فارسی** | [🇷🇺 Русский](windows.ru.md) | [🇨🇳 简体中文](windows.zh-CN.md)
 
-# راهنمای نصب و استفاده در Windows
+# 🪟 راهنمای نصب و استفاده در Windows
 
 ## نصب با فایل آماده
 1. فایل `ClaudeVPNGuard-Windows.zip` را از صفحه **Releases** دانلود و Extract کنید.
